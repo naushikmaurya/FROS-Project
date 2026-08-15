@@ -1,0 +1,181 @@
+indicator_code,indicator_name,obs_date,value
+FEDFUNDS,Effective Federal Funds Rate,2022-01-01,0.25
+FEDFUNDS,Effective Federal Funds Rate,2022-02-01,0.33
+FEDFUNDS,Effective Federal Funds Rate,2022-03-01,0.83
+FEDFUNDS,Effective Federal Funds Rate,2022-04-01,1.58
+FEDFUNDS,Effective Federal Funds Rate,2022-05-01,1.83
+FEDFUNDS,Effective Federal Funds Rate,2022-06-01,2.33
+FEDFUNDS,Effective Federal Funds Rate,2022-07-01,2.58
+FEDFUNDS,Effective Federal Funds Rate,2022-08-01,3.08
+FEDFUNDS,Effective Federal Funds Rate,2022-09-01,3.83
+FEDFUNDS,Effective Federal Funds Rate,2022-10-01,4.33
+FEDFUNDS,Effective Federal Funds Rate,2022-11-01,4.58
+FEDFUNDS,Effective Federal Funds Rate,2022-12-01,4.83
+FEDFUNDS,Effective Federal Funds Rate,2023-01-01,4.83
+FEDFUNDS,Effective Federal Funds Rate,2023-02-01,5.08
+FEDFUNDS,Effective Federal Funds Rate,2023-03-01,5.08
+FEDFUNDS,Effective Federal Funds Rate,2023-04-01,5.08
+FEDFUNDS,Effective Federal Funds Rate,2023-05-01,5.33
+FEDFUNDS,Effective Federal Funds Rate,2023-06-01,5.33
+FEDFUNDS,Effective Federal Funds Rate,2023-07-01,5.33
+FEDFUNDS,Effective Federal Funds Rate,2023-08-01,5.33
+FEDFUNDS,Effective Federal Funds Rate,2023-09-01,5.33
+FEDFUNDS,Effective Federal Funds Rate,2023-10-01,5.33
+FEDFUNDS,Effective Federal Funds Rate,2023-11-01,5.33
+FEDFUNDS,Effective Federal Funds Rate,2023-12-01,5.33
+FEDFUNDS,Effective Federal Funds Rate,2024-01-01,5.33
+FEDFUNDS,Effective Federal Funds Rate,2024-02-01,5.33
+FEDFUNDS,Effective Federal Funds Rate,2024-03-01,5.33
+FEDFUNDS,Effective Federal Funds Rate,2024-04-01,5.13
+FEDFUNDS,Effective Federal Funds Rate,2024-05-01,4.83
+FEDFUNDS,Effective Federal Funds Rate,2024-06-01,4.58
+FEDFUNDS,Effective Federal Funds Rate,2024-07-01,4.58
+FEDFUNDS,Effective Federal Funds Rate,2024-08-01,4.58
+FEDFUNDS,Effective Federal Funds Rate,2024-09-01,4.58
+FEDFUNDS,Effective Federal Funds Rate,2024-10-01,4.58
+FEDFUNDS,Effective Federal Funds Rate,2024-11-01,4.58
+FEDFUNDS,Effective Federal Funds Rate,2024-12-01,4.58
+CPIAUCSL,Consumer Price Index (All Urban Consumers),2022-01-01,281.34
+CPIAUCSL,Consumer Price Index (All Urban Consumers),2022-02-01,284.71
+CPIAUCSL,Consumer Price Index (All Urban Consumers),2022-03-01,288.13
+CPIAUCSL,Consumer Price Index (All Urban Consumers),2022-04-01,291.59
+CPIAUCSL,Consumer Price Index (All Urban Consumers),2022-05-01,294.5
+CPIAUCSL,Consumer Price Index (All Urban Consumers),2022-06-01,297.45
+CPIAUCSL,Consumer Price Index (All Urban Consumers),2022-07-01,300.42
+CPIAUCSL,Consumer Price Index (All Urban Consumers),2022-08-01,303.43
+CPIAUCSL,Consumer Price Index (All Urban Consumers),2022-09-01,304.64
+CPIAUCSL,Consumer Price Index (All Urban Consumers),2022-10-01,305.86
+CPIAUCSL,Consumer Price Index (All Urban Consumers),2022-11-01,307.08
+CPIAUCSL,Consumer Price Index (All Urban Consumers),2022-12-01,308.31
+CPIAUCSL,Consumer Price Index (All Urban Consumers),2023-01-01,310.16
+CPIAUCSL,Consumer Price Index (All Urban Consumers),2023-02-01,312.02
+CPIAUCSL,Consumer Price Index (All Urban Consumers),2023-03-01,313.89
+CPIAUCSL,Consumer Price Index (All Urban Consumers),2023-04-01,315.78
+CPIAUCSL,Consumer Price Index (All Urban Consumers),2023-05-01,317.67
+CPIAUCSL,Consumer Price Index (All Urban Consumers),2023-06-01,319.58
+CPIAUCSL,Consumer Price Index (All Urban Consumers),2023-07-01,320.54
+CPIAUCSL,Consumer Price Index (All Urban Consumers),2023-08-01,321.5
+CPIAUCSL,Consumer Price Index (All Urban Consumers),2023-09-01,322.46
+CPIAUCSL,Consumer Price Index (All Urban Consumers),2023-10-01,323.43
+CPIAUCSL,Consumer Price Index (All Urban Consumers),2023-11-01,324.4
+CPIAUCSL,Consumer Price Index (All Urban Consumers),2023-12-01,325.37
+CPIAUCSL,Consumer Price Index (All Urban Consumers),2024-01-01,326.02
+CPIAUCSL,Consumer Price Index (All Urban Consumers),2024-02-01,326.68
+CPIAUCSL,Consumer Price Index (All Urban Consumers),2024-03-01,327.33
+CPIAUCSL,Consumer Price Index (All Urban Consumers),2024-04-01,327.98
+CPIAUCSL,Consumer Price Index (All Urban Consumers),2024-05-01,328.64
+CPIAUCSL,Consumer Price Index (All Urban Consumers),2024-06-01,329.3
+CPIAUCSL,Consumer Price Index (All Urban Consumers),2024-07-01,329.96
+CPIAUCSL,Consumer Price Index (All Urban Consumers),2024-08-01,330.61
+CPIAUCSL,Consumer Price Index (All Urban Consumers),2024-09-01,331.28
+CPIAUCSL,Consumer Price Index (All Urban Consumers),2024-10-01,331.94
+CPIAUCSL,Consumer Price Index (All Urban Consumers),2024-11-01,332.6
+CPIAUCSL,Consumer Price Index (All Urban Consumers),2024-12-01,333.27
+GDP,"Gross Domestic Product (Nominal, $B, quarterly)",2022-01-01,26201.8
+GDP,"Gross Domestic Product (Nominal, $B, quarterly)",2022-02-01,26201.8
+GDP,"Gross Domestic Product (Nominal, $B, quarterly)",2022-03-01,26201.8
+GDP,"Gross Domestic Product (Nominal, $B, quarterly)",2022-04-01,26741.5
+GDP,"Gross Domestic Product (Nominal, $B, quarterly)",2022-05-01,26741.5
+GDP,"Gross Domestic Product (Nominal, $B, quarterly)",2022-06-01,26741.5
+GDP,"Gross Domestic Product (Nominal, $B, quarterly)",2022-07-01,27389.7
+GDP,"Gross Domestic Product (Nominal, $B, quarterly)",2022-08-01,27389.7
+GDP,"Gross Domestic Product (Nominal, $B, quarterly)",2022-09-01,27389.7
+GDP,"Gross Domestic Product (Nominal, $B, quarterly)",2022-10-01,27928.1
+GDP,"Gross Domestic Product (Nominal, $B, quarterly)",2022-11-01,27928.1
+GDP,"Gross Domestic Product (Nominal, $B, quarterly)",2022-12-01,27928.1
+GDP,"Gross Domestic Product (Nominal, $B, quarterly)",2023-01-01,28488.9
+GDP,"Gross Domestic Product (Nominal, $B, quarterly)",2023-02-01,28488.9
+GDP,"Gross Domestic Product (Nominal, $B, quarterly)",2023-03-01,28488.9
+GDP,"Gross Domestic Product (Nominal, $B, quarterly)",2023-04-01,29083.5
+GDP,"Gross Domestic Product (Nominal, $B, quarterly)",2023-05-01,29083.5
+GDP,"Gross Domestic Product (Nominal, $B, quarterly)",2023-06-01,29083.5
+GDP,"Gross Domestic Product (Nominal, $B, quarterly)",2023-07-01,29573.5
+GDP,"Gross Domestic Product (Nominal, $B, quarterly)",2023-08-01,29573.5
+GDP,"Gross Domestic Product (Nominal, $B, quarterly)",2023-09-01,29573.5
+GDP,"Gross Domestic Product (Nominal, $B, quarterly)",2023-10-01,30168.5
+GDP,"Gross Domestic Product (Nominal, $B, quarterly)",2023-11-01,30168.5
+GDP,"Gross Domestic Product (Nominal, $B, quarterly)",2023-12-01,30168.5
+GDP,"Gross Domestic Product (Nominal, $B, quarterly)",2024-01-01,30811.0
+GDP,"Gross Domestic Product (Nominal, $B, quarterly)",2024-02-01,30811.0
+GDP,"Gross Domestic Product (Nominal, $B, quarterly)",2024-03-01,30811.0
+GDP,"Gross Domestic Product (Nominal, $B, quarterly)",2024-04-01,31517.5
+GDP,"Gross Domestic Product (Nominal, $B, quarterly)",2024-05-01,31517.5
+GDP,"Gross Domestic Product (Nominal, $B, quarterly)",2024-06-01,31517.5
+GDP,"Gross Domestic Product (Nominal, $B, quarterly)",2024-07-01,32020.0
+GDP,"Gross Domestic Product (Nominal, $B, quarterly)",2024-08-01,32020.0
+GDP,"Gross Domestic Product (Nominal, $B, quarterly)",2024-09-01,32020.0
+GDP,"Gross Domestic Product (Nominal, $B, quarterly)",2024-10-01,32597.4
+GDP,"Gross Domestic Product (Nominal, $B, quarterly)",2024-11-01,32597.4
+GDP,"Gross Domestic Product (Nominal, $B, quarterly)",2024-12-01,32597.4
+UNRATE,Unemployment Rate,2022-01-01,3.6
+UNRATE,Unemployment Rate,2022-02-01,3.6
+UNRATE,Unemployment Rate,2022-03-01,3.6
+UNRATE,Unemployment Rate,2022-04-01,3.6
+UNRATE,Unemployment Rate,2022-05-01,3.6
+UNRATE,Unemployment Rate,2022-06-01,3.6
+UNRATE,Unemployment Rate,2022-07-01,3.5
+UNRATE,Unemployment Rate,2022-08-01,3.5
+UNRATE,Unemployment Rate,2022-09-01,3.5
+UNRATE,Unemployment Rate,2022-10-01,3.5
+UNRATE,Unemployment Rate,2022-11-01,3.5
+UNRATE,Unemployment Rate,2022-12-01,3.5
+UNRATE,Unemployment Rate,2023-01-01,3.5
+UNRATE,Unemployment Rate,2023-02-01,3.5
+UNRATE,Unemployment Rate,2023-03-01,3.5
+UNRATE,Unemployment Rate,2023-04-01,3.7
+UNRATE,Unemployment Rate,2023-05-01,3.7
+UNRATE,Unemployment Rate,2023-06-01,3.7
+UNRATE,Unemployment Rate,2023-07-01,3.9
+UNRATE,Unemployment Rate,2023-08-01,3.9
+UNRATE,Unemployment Rate,2023-09-01,3.9
+UNRATE,Unemployment Rate,2023-10-01,3.9
+UNRATE,Unemployment Rate,2023-11-01,3.9
+UNRATE,Unemployment Rate,2023-12-01,3.9
+UNRATE,Unemployment Rate,2024-01-01,4.1
+UNRATE,Unemployment Rate,2024-02-01,4.1
+UNRATE,Unemployment Rate,2024-03-01,4.1
+UNRATE,Unemployment Rate,2024-04-01,4.0
+UNRATE,Unemployment Rate,2024-05-01,4.0
+UNRATE,Unemployment Rate,2024-06-01,4.0
+UNRATE,Unemployment Rate,2024-07-01,4.1
+UNRATE,Unemployment Rate,2024-08-01,4.1
+UNRATE,Unemployment Rate,2024-09-01,4.1
+UNRATE,Unemployment Rate,2024-10-01,4.1
+UNRATE,Unemployment Rate,2024-11-01,4.1
+UNRATE,Unemployment Rate,2024-12-01,4.1
+DGS10,10-Year Treasury Constant Maturity Rate,2022-01-01,1.7
+DGS10,10-Year Treasury Constant Maturity Rate,2022-02-01,1.9
+DGS10,10-Year Treasury Constant Maturity Rate,2022-03-01,2.1
+DGS10,10-Year Treasury Constant Maturity Rate,2022-04-01,2.7
+DGS10,10-Year Treasury Constant Maturity Rate,2022-05-01,2.9
+DGS10,10-Year Treasury Constant Maturity Rate,2022-06-01,3.1
+DGS10,10-Year Treasury Constant Maturity Rate,2022-07-01,2.9
+DGS10,10-Year Treasury Constant Maturity Rate,2022-08-01,2.8
+DGS10,10-Year Treasury Constant Maturity Rate,2022-09-01,3.5
+DGS10,10-Year Treasury Constant Maturity Rate,2022-10-01,4.0
+DGS10,10-Year Treasury Constant Maturity Rate,2022-11-01,3.9
+DGS10,10-Year Treasury Constant Maturity Rate,2022-12-01,3.7
+DGS10,10-Year Treasury Constant Maturity Rate,2023-01-01,3.5
+DGS10,10-Year Treasury Constant Maturity Rate,2023-02-01,3.7
+DGS10,10-Year Treasury Constant Maturity Rate,2023-03-01,3.5
+DGS10,10-Year Treasury Constant Maturity Rate,2023-04-01,3.4
+DGS10,10-Year Treasury Constant Maturity Rate,2023-05-01,3.6
+DGS10,10-Year Treasury Constant Maturity Rate,2023-06-01,3.8
+DGS10,10-Year Treasury Constant Maturity Rate,2023-07-01,3.9
+DGS10,10-Year Treasury Constant Maturity Rate,2023-08-01,4.2
+DGS10,10-Year Treasury Constant Maturity Rate,2023-09-01,4.6
+DGS10,10-Year Treasury Constant Maturity Rate,2023-10-01,4.9
+DGS10,10-Year Treasury Constant Maturity Rate,2023-11-01,4.4
+DGS10,10-Year Treasury Constant Maturity Rate,2023-12-01,3.9
+DGS10,10-Year Treasury Constant Maturity Rate,2024-01-01,4.1
+DGS10,10-Year Treasury Constant Maturity Rate,2024-02-01,4.2
+DGS10,10-Year Treasury Constant Maturity Rate,2024-03-01,4.3
+DGS10,10-Year Treasury Constant Maturity Rate,2024-04-01,4.5
+DGS10,10-Year Treasury Constant Maturity Rate,2024-05-01,4.4
+DGS10,10-Year Treasury Constant Maturity Rate,2024-06-01,4.3
+DGS10,10-Year Treasury Constant Maturity Rate,2024-07-01,4.2
+DGS10,10-Year Treasury Constant Maturity Rate,2024-08-01,4.0
+DGS10,10-Year Treasury Constant Maturity Rate,2024-09-01,3.9
+DGS10,10-Year Treasury Constant Maturity Rate,2024-10-01,4.2
+DGS10,10-Year Treasury Constant Maturity Rate,2024-11-01,4.3
+DGS10,10-Year Treasury Constant Maturity Rate,2024-12-01,4.4

@@ -1,0 +1,234 @@
+\documentclass[11pt]{extarticle}
+\usepackage[margin=1in]{geometry}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{xcolor}
+\usepackage{hyperref}
+\usepackage{longtable}
+\usepackage{titlesec}
+\usepackage{fancyhdr}
+\usepackage{listings}
+\usepackage{amsmath}
+
+\titleformat{\section}{\large\bfseries}{\thesection}{1em}{}
+\titleformat{\subsection}{\normalsize\bfseries}{\thesubsection}{1em}{}
+\setlength{\headheight}{14pt}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{Financial Research Operating System (FROS)}
+\fancyhead[R]{\thepage}
+\renewcommand{\headrulewidth}{0.4pt}
+
+\lstset{basicstyle=\ttfamily\small, breaklines=true, frame=single, backgroundcolor=\color{gray!8}}
+
+\hypersetup{colorlinks=true, linkcolor=blue, urlcolor=blue}
+
+\title{\textbf{Financial Research Operating System (FROS)} \\ \large A Version-1 Institutional Research Platform: Architecture, Implementation, and Results}
+\author{NM}
+\date{\today}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+This report documents the design and implementation of the Financial Research Operating System (FROS), a Bloomberg/Capital IQ-style internal research platform built end-to-end: a PostgreSQL data warehouse, a Python ETL pipeline, a 17-metric financial ratio and analytics engine, a company comparison and automated research-report generator, and an interactive Streamlit dashboard. The Version-1 build covers 16 companies across six sectors (Technology, Finance, Healthcare, Energy, Retail, Consumer Goods) with five years of financial statements and three years of daily market data. Because live network access to SEC EDGAR, Yahoo Finance, and FRED was unavailable in the build environment, the raw data layer is a sector-calibrated synthetic dataset engineered to match real-world statistical properties (margins, growth rates, leverage, price volatility, and a realistic 2022--2024 interest-rate cycle); every layer above ingestion is production logic that would operate unchanged against live APIs.
+\end{abstract}
+
+\tableofcontents
+\newpage
+
+\section{Introduction}
+
+\subsection{Motivation}
+Financial analysts, portfolio managers, and research teams routinely need a single platform that unifies company fundamentals, market data, and macroeconomic context. Commercial platforms such as Bloomberg Terminal and Capital IQ solve this problem but are expensive and closed. FROS is a Version-1 attempt to replicate the core research workflow --- data ingestion, ratio computation, peer comparison, and report generation --- as an open, extensible system.
+
+\subsection{Objectives}
+\begin{itemize}
+    \item Build a normalized relational data warehouse for company fundamentals, market data, and macro indicators.
+    \item Automate the ETL process: extraction, cleaning, validation, and loading.
+    \item Compute a comprehensive set of financial ratios and a composite health score per company per year.
+    \item Provide company-to-company and company-to-sector comparison tooling, including automated red-flag detection.
+    \item Generate research notes automatically and expose all of the above through an interactive dashboard.
+\end{itemize}
+
+\subsection{Scope of Version 1}
+The build is intentionally scoped down from ``build Bloomberg'' to a focused six-module system: company information, financial statements, market data, a ratio engine, company comparison, and dashboard/report generation. Table~\ref{tab:universe} lists the 16-company, 6-sector universe.
+
+\begin{table}[h]
+\centering
+\caption{Company Universe by Sector}
+\label{tab:universe}
+\begin{tabular}{ll}
+\toprule
+\textbf{Sector} & \textbf{Companies} \\
+\midrule
+Technology & AAPL, MSFT, NVDA, META, AMZN \\
+Finance & JPM, GS, V, MA \\
+Healthcare & PFE, JNJ \\
+Energy & XOM, CVX \\
+Retail & WMT, COST \\
+Consumer Goods & KO \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{System Architecture}
+
+Figure~\ref{fig:arch} shows the end-to-end data flow: raw sources feed a Python ETL pipeline, which cleans and validates data before loading it into PostgreSQL; the analytics engine reads from the warehouse to compute ratios and health scores; the comparison engine and report generator sit on top of the ratio layer; and the Streamlit dashboard is the presentation layer for all of it.
+
+\begin{figure}[h]
+\centering
+\includegraphics[width=0.65\textwidth]{figures/architecture.png}
+\caption{FROS system architecture: source $\rightarrow$ ETL $\rightarrow$ warehouse $\rightarrow$ analytics $\rightarrow$ presentation.}
+\label{fig:arch}
+\end{figure}
+
+\subsection{Technology Stack}
+\begin{itemize}
+    \item \textbf{Database:} PostgreSQL 16
+    \item \textbf{Backend / ETL:} Python (pandas, NumPy, SQLAlchemy, psycopg2)
+    \item \textbf{Analytics:} pandas-based ratio and scoring engine
+    \item \textbf{Dashboard:} Streamlit with Plotly visualizations
+    \item \textbf{Version control:} Git-ready project structure
+\end{itemize}
+
+\subsection{Data Sourcing Note}
+The build environment's network egress is restricted to package registries and does not permit outbound calls to \texttt{sec.gov}, \texttt{finance.yahoo.com}, or \texttt{api.stlouisfed.org} (verified: all three return HTTP 403 through the egress proxy). Rather than leave the ingestion layer unbuilt, FROS ships with a synthetic-data generator that mirrors each source's real schema and statistical behavior:
+\begin{itemize}
+    \item \textbf{SEC EDGAR (simulated):} sector-calibrated 5-year income statements, balance sheets, and cash flow statements, with margins, growth, and leverage tuned per sector archetype and per-company size multipliers.
+    \item \textbf{Yahoo Finance (simulated):} daily OHLCV prices for 2022--2024 generated via geometric Brownian motion with sector-specific drift and volatility.
+    \item \textbf{FRED (simulated):} monthly Fed Funds Rate, CPI, GDP, unemployment, and 10-year Treasury yield series calibrated to track the real 2022--2024 rate-hike-then-cut cycle.
+\end{itemize}
+Every downstream component (schema, ETL validation, ratio math, comparison logic, dashboard) is unmodified production code and would run identically against live API responses.
+
+\section{Database Design}
+
+The warehouse follows a star-like normalized schema with \texttt{companies} as the parent table (Table~\ref{tab:schema}). All financial and market tables reference \texttt{company\_id} as a foreign key, and composite uniqueness constraints (\texttt{company\_id}, \texttt{fiscal\_year} or \texttt{price\_date}) prevent duplicate loads.
+
+\begin{table}[h]
+\centering
+\caption{Core Schema}
+\label{tab:schema}
+\begin{tabular}{lll}
+\toprule
+\textbf{Table} & \textbf{Grain} & \textbf{Purpose} \\
+\midrule
+companies & 1 row / company & Master reference data \\
+income\_statement & company $\times$ fiscal\_year & Revenue, margins, EPS \\
+balance\_sheet & company $\times$ fiscal\_year & Assets, liabilities, equity \\
+cash\_flow\_statement & company $\times$ fiscal\_year & OCF, capex, FCF, dividends \\
+stock\_prices & company $\times$ date & Daily OHLCV \\
+macro\_indicators & indicator $\times$ date & FRED-style monthly series \\
+financial\_ratios & company $\times$ fiscal\_year & 17 computed ratios \\
+financial\_health\_score & company $\times$ fiscal\_year & Composite 0--100 score \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{ETL Pipeline}
+The pipeline (\texttt{python/etl/}) runs in four stages: (1) generate raw source data, (2) validate --- no nulls in required fields, no duplicate keys, positive price checks, (3) transform --- join generated tickers to database-assigned \texttt{company\_id} surrogate keys, and (4) load into PostgreSQL via SQLAlchemy, truncating and reloading for idempotency. All 16 companies, 80 income statement rows, 80 balance sheet rows, 80 cash flow rows, 12{,}512 daily price rows, and 180 macro observations loaded and passed validation with zero errors on the reference run.
+
+\section{Financial Analytics Engine}
+
+The ratio engine (\texttt{python/analytics/ratio\_engine.py}) computes 17 ratios per company per fiscal year, grouped into six families:
+
+\begin{itemize}
+    \item \textbf{Profitability:} gross margin, operating margin, net margin, ROE, ROA
+    \item \textbf{Liquidity:} current ratio, quick ratio
+    \item \textbf{Leverage:} debt-to-equity, interest coverage
+    \item \textbf{Efficiency:} asset turnover, inventory turnover
+    \item \textbf{Growth:} revenue growth YoY, EPS growth YoY
+    \item \textbf{Valuation \& Cash Flow:} FCF margin, P/E, P/S
+\end{itemize}
+
+\subsection{Composite Health Score}
+Rather than scoring companies on absolute thresholds, the health score ranks each company against its \emph{peer universe within the same fiscal year} using percentile ranks, then blends four pillars:
+\[
+\text{Overall} = 0.35 \cdot \text{Profitability} + 0.20 \cdot \text{Liquidity} + 0.25 \cdot \text{Leverage} + 0.20 \cdot \text{Growth}
+\]
+Scores map to a five-tier rating: Excellent ($\geq 80$), Strong ($\geq 60$), Average ($\geq 40$), Weak ($\geq 20$), Poor ($<20$). Figure~\ref{fig:health} shows the FY2024 leaderboard; Mastercard, Microsoft, and Apple lead the universe, reflecting high, stable margins with conservative leverage.
+
+\begin{figure}[h]
+\centering
+\includegraphics[width=0.8\textwidth]{figures/health_score.png}
+\caption{Composite financial health score by company, FY2024.}
+\label{fig:health}
+\end{figure}
+
+\begin{figure}[h]
+\centering
+\includegraphics[width=0.8\textwidth]{figures/net_margin_sector.png}
+\caption{Net margin by company, FY2024. Retail's thin margins and Technology/Finance's structurally higher margins are visible sector effects, consistent with real-world patterns.}
+\label{fig:margin}
+\end{figure}
+
+\section{Comparison Engine and Report Generation}
+
+The comparison engine (\texttt{python/analytics/comparison\_engine.py}) exposes three reusable functions consumed by both the dashboard and the report generator:
+
+\begin{enumerate}
+    \item \texttt{compare\_companies(tickers, year)} --- side-by-side ratio table for an arbitrary set of tickers.
+    \item \texttt{sector\_benchmark(sector, year)} --- mean ratio values across all companies in a sector.
+    \item \texttt{detect\_red\_flags(ticker, year)} --- rule-based warnings: current ratio $<1.0$, debt-to-equity $>2.0$, interest coverage $<3\times$, negative revenue growth, net margin $<2\%$, or negative FCF margin.
+\end{enumerate}
+
+The report generator (\texttt{python/reports/report\_generator.py}) produces a one-page Markdown research note per company --- key ratios, health score breakdown, sector-relative insights in plain English, and any red flags --- fully automated across the 16-company universe with a single script invocation.
+
+\section{Market Data and Macro Context}
+
+Figure~\ref{fig:price} shows simulated daily closing prices for three Technology-sector names over the 2022--2024 window, generated via geometric Brownian motion with sector-calibrated drift (14\% annualized) and volatility (32\% annualized) so that realized volatility and trend behavior are representative of real equities, even though the specific paths are synthetic.
+
+\begin{figure}[h]
+\centering
+\includegraphics[width=0.8\textwidth]{figures/price_history.png}
+\caption{Simulated daily close price, AAPL / MSFT / NVDA, 2022--2024.}
+\label{fig:price}
+\end{figure}
+
+The macro layer generates five FRED-style series (Fed Funds Rate, CPI, GDP, unemployment, 10-year Treasury yield) calibrated to the real 2022--2024 hiking-then-cutting cycle, so P/E multiples and discount-rate-sensitive ratios behave consistently with the macro backdrop analysts would expect.
+
+\section{Interactive Dashboard}
+
+The Streamlit application (\texttt{dashboard/app.py}) exposes four pages:
+\begin{itemize}
+    \item \textbf{Home:} universe overview and FY2024 health-score leaderboard.
+    \item \textbf{Company Research:} statements, ratio detail, price chart, sector-relative insights, and red flags for a selected company.
+    \item \textbf{Company Comparison:} side-by-side ratio table and a radar chart across a user-selected set of tickers.
+    \item \textbf{Sector Benchmark:} sector-average ratios and a peer ranking bar chart.
+\end{itemize}
+The dashboard was smoke-tested end-to-end: it starts cleanly, serves HTTP 200, and produced no runtime exceptions across all four pages during verification.
+
+\section{Validation Summary}
+
+\begin{table}[h]
+\centering
+\caption{Pipeline Validation Results}
+\begin{tabular}{lll}
+\toprule
+\textbf{Stage} & \textbf{Check} & \textbf{Result} \\
+\midrule
+ETL load & Null checks on required columns & Pass, 0 nulls \\
+ETL load & Duplicate key checks & Pass, 0 duplicates \\
+ETL load & Price positivity & Pass, 0 violations \\
+Ratio engine & 80 company-years computed & Pass \\
+Health score & 80 company-years scored & Pass \\
+Report generator & 16/16 companies & Pass \\
+Dashboard & 4/4 pages, smoke test & Pass, no exceptions \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{Limitations and Future Work}
+
+\begin{itemize}
+    \item \textbf{Synthetic data:} the current build cannot be pointed at live SEC/Yahoo/FRED endpoints from this environment; a production deployment would swap the three \texttt{generate\_*.py} modules for real API clients (\texttt{sec-edgar-api}, \texttt{yfinance}, \texttt{fredapi}) without changing any downstream code.
+    \item \textbf{Scale:} Version 1 covers 16 of the planned $\sim$100 companies; the schema and pipeline are unchanged as the universe grows, only \texttt{company\_master.py} needs extending.
+    \item \textbf{Dashboard deployment:} currently local-only (\texttt{streamlit run}); a hosted deployment (Streamlit Community Cloud or a containerized deploy) is a natural next step.
+    \item \textbf{Report format:} research notes are currently Markdown; a templated PDF/Word export would better match analyst deliverable conventions.
+\end{itemize}
+
+\section{Conclusion}
+
+FROS demonstrates a complete, working instance of the institutional research workflow: normalized data warehouse, validated ETL, a 17-ratio analytics engine with a peer-relative composite health score, automated comparison and red-flag detection, and an interactive dashboard --- all built and verified end-to-end. The architecture is source-agnostic by design, so the synthetic ingestion layer used here can be replaced with live SEC EDGAR, Yahoo Finance, and FRED connections in any environment with the appropriate network access, with no changes required to the database, analytics, or presentation layers.
+
+\end{document}

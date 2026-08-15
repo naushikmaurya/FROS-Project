@@ -1,0 +1,73 @@
+services:
+  db:
+    image: postgres:16
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: ${POSTGRES_USER:-postgres}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-postgres}
+      POSTGRES_DB: ${POSTGRES_DB:-fros}
+    volumes:
+      # Postgres's official image auto-runs every .sql file in this folder,
+      # in alphabetical order, ONLY on first container start (empty data
+      # dir) -- which is exactly why the schema files are already named
+      # 01_/02_/03_. No manual `psql < schema.sql` step needed.
+      - ./sql:/docker-entrypoint-initdb.d
+      # Named volume so data survives `docker compose down` (but NOT
+      # `docker compose down -v` -- that's the intentional reset path).
+      - fros_pg_data:/var/lib/postgresql/data
+    ports:
+      - "5432:5432"  # exposed for local psql/debugging; remove for a
+                      # tighter security posture once everything works
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U postgres -d fros"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+  etl:
+    build: .
+    # Uses the Dockerfile's default CMD (./run_pipeline.sh) -- runs the
+    # full pipeline once, writes to Postgres, then exits. This is why
+    # it has no `restart:` policy: a completed exit (code 0) is success,
+    # not a crash to restart from.
+    depends_on:
+      db:
+        condition: service_healthy
+    environment:
+      DATABASE_URL: postgresql+psycopg2://${POSTGRES_USER:-postgres}:${POSTGRES_PASSWORD:-postgres}@db:5432/${POSTGRES_DB:-fros}
+      # ^ "db", not "localhost" -- this is the service name above, which
+      # Docker's internal DNS resolves to the Postgres container. This is
+      # exactly the localhost-vs-service-name gotcha fixed in the Python
+      # files earlier in this project (they now read DATABASE_URL with
+      # a localhost default for local dev, overridden here for Docker).
+    volumes:
+      # Bind-mounted back to the host so the generated research notes
+      # and CSVs are actually visible/grabbable from outside Docker --
+      # not required for the pipeline to work (Postgres is the real
+      # shared state between containers), just a convenience.
+      - ./reports:/app/reports
+      - ./data:/app/data
+
+  dashboard:
+    build: .
+    command: streamlit run dashboard/app.py --server.port=8501 --server.address=0.0.0.0
+    restart: unless-stopped
+    depends_on:
+      db:
+        condition: service_healthy
+      # NOTE: depends_on only waits for the ETL container to START, not
+      # to FINISH populating data (Compose has no built-in "wait for
+      # this one-shot job to complete successfully" condition). The
+      # dashboard may briefly show empty tables on first `docker compose
+      # up` while the etl job is still running -- refreshing the page
+      # once "Pipeline complete" appears in `docker compose logs etl`
+      # resolves it. Not a bug, just a first-boot timing note.
+      etl:
+        condition: service_started
+    environment:
+      DATABASE_URL: postgresql+psycopg2://postgres:postgres@db:5432/fros
+    ports:
+      - "80:8501"  # dashboard reachable on the EC2 instance's port 80
+
+volumes:
+  fros_pg_data:

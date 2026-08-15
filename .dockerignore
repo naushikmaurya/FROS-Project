@@ -1,0 +1,13 @@
+# Data is generated fresh inside the container by run_pipeline.sh --
+# excluding it here keeps the build context small and prevents
+# accidentally shipping stale data baked into the image.
+data/
+reports/
+documentation/
+tests/
+.git/
+__pycache__/
+*.pyc
+.env
+.venv/
+venv/

@@ -1,0 +1,77 @@
+# ==============================
+# Python
+# ==============================
+__pycache__/
+*.py[cod]
+*.pyo
+
+# ==============================
+# Virtual environments
+# ==============================
+.venv/
+venv/
+env/
+ENV/
+
+# ==============================
+# Environment / secrets
+# ==============================
+.env
+.env.*
+!.env.example
+
+# ==============================
+# Python tooling
+# ==============================
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# ==============================
+# IDE
+# ==============================
+.vscode/
+.idea/
+
+# ==============================
+# OS
+# ==============================
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# ==============================
+# Local PostgreSQL / databases
+# ==============================
+*.db
+*.sqlite
+*.sqlite3
+
+# ==============================
+# PostgreSQL local data
+# ==============================
+postgres_data/
+pgdata/
+
+# ==============================
+# Generated caches / temporary files
+# ==============================
+*.log
+*.tmp
+*.cache
+
+# ==============================
+# Generated reports / temporary outputs
+# ==============================
+reports/generated/
+
+# ==============================
+# Gitingest / AI code dumps
+# ==============================
+project_code.txt
+digest.txt
+
+# ==============================
+# Jupyter
+# ==============================
+.ipynb_checkpoints/
